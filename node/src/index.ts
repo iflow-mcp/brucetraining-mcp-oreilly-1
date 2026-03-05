@@ -28,8 +28,8 @@ server.tool(
   "get_weather",
   {
     city: z.string().describe("Name of the city to get weather for (e.g., 'New York', 'London', 'Tokyo')")
-  },
-  async ({ city }) => {
+  } as any,
+  async ({ city }: any) => {
     // Validate city parameter
     if (!city || !city.trim()) {
       throw new Error("City parameter cannot be empty");
@@ -70,8 +70,8 @@ server.prompt(
   "weather_inquiry",
   {
     location: z.string().describe("The city or location to inquire about")
-  },
-  ({ location }) => {
+  } as any,
+  ({ location }: any) => {
     const promptText = `I need current weather information for ${location}. ` +
       "Please provide the temperature and any relevant weather conditions. " +
       "If you need to use a tool to get this information, please do so.";
@@ -99,8 +99,8 @@ server.prompt(
   {
     destination: z.string().describe("Travel destination city"),
     travel_date: z.string().optional().describe("Planned travel date (optional)")
-  },
-  ({ destination, travel_date }) => {
+  } as any,
+  ({ destination, travel_date }: any) => {
     const dateInfo = travel_date ? ` for travel on ${travel_date}` : " for current conditions";
     
     const promptText = `I'm planning to travel to ${destination}${dateInfo}. ` +
